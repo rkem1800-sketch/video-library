@@ -1,4 +1,4 @@
-const CACHE = "video-library-v16";
+const CACHE = "video-library-v17";
 const ASSETS = [
   "./",
   "./index.html",

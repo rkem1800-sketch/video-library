@@ -34,6 +34,99 @@
   },
   "videos": [
     {
+      "id": "feVE15lwD4g",
+      "youtubeId": "feVE15lwD4g",
+      "category": "Investing",
+      "title": "Trump's 2027 Plan Starts On January 1st (Prepare Now)",
+      "channel": "Minority Mindset",
+      "date": "2026-12-16",
+      "dateLabel": "Dec 16, 2026",
+      "length": "31:32",
+      "url": "https://youtu.be/feVE15lwD4g",
+      "gist": "Jaspreet walks through six changes he says are coming in 2027: China's rare earth ban, more Fed rate hikes, wider 401(k) options, new IRS brackets, stablecoin companies lending to the government, and Fannie Mae and Freddie Mac going private. His main takeaway is that higher rates shift the edge toward cash, treasuries and profitable value companies.",
+      "points": [
+        {
+          "title": "China's rare earth ban",
+          "text": "He says China's ban on selling rare earths to the U.S. was pushed back to January 2027. Rare earths go into phones, cars, appliances and missiles, and he says an earlier short ban made Ford halt Explorer production. Some investors play it through U.S. rare earth producers or ETFs; he names VanEck's REMX as one example. Nobody knows yet if the U.S. can supply itself."
+        },
+        {
+          "title": "More Fed rate hikes in 2027",
+          "text": "He says the Fed's December meeting called the job market strong but inflation almost twice its target, and the Fed expects multiple hikes in 2027. That hurts housing, car sales and anyone borrowing, but it pays people sitting on cash. He cites about 5% on a 10-year treasury."
+        },
+        {
+          "title": "Why higher rates push prices down",
+          "text": "His example: a $1M apartment building netting $70K a year, bought with $200K down and an 8%, 20-year loan, costs about $80K a year in mortgage payments, so it loses about $10K a year. A buyer would only pay something like $700K to make it cash-flow positive. That's the downward pressure on stocks, real estate and businesses."
+        },
+        {
+          "title": "Where he sees the opportunity",
+          "text": "High-yield savings works but the interest is fully taxed. A treasury ETF like SGOV (he says just under 4% at recording) is generally free of state and local tax. In high-rate times he favors value companies with real profits over unprofitable growth companies. He personally likes dividend cash flow and mentions a Schwab dividend ETF (the transcript sounds like SCHD)."
+        },
+        {
+          "title": "401(k) changes",
+          "text": "He says Trump wants 401(k)s able to hold private equity, crypto and commodities, but your employer still picks the menu. A 2026 Labor Department proposal would make it harder to sue employers over bad 401(k) funds, which could make them more willing to add riskier options. He says a ruling is expected in March 2027 and it isn't official yet."
+        },
+        {
+          "title": "New 2027 tax brackets",
+          "text": "Married filing jointly, rounded: standard deduction goes from $32,200 to $33,200. The tops of the brackets rise: 10% to $25,600, 12% to $104K, 22% to $218K, 24% to $416K, 32% to $529K, 35% to $793K, and 37% above that. Halve the numbers for single filers."
+        },
+        {
+          "title": "Stablecoins must lend to the government",
+          "text": "Under the GENIUS Act, starting January 2027 he says stablecoin companies must hold U.S. treasuries one-to-one with the coins they issue. That adds a new buyer for government debt and helps keep treasury rates in check. The risk he flags: if a crypto company that holds a lot of U.S. debt goes bust, it could ripple through the economy."
+        },
+        {
+          "title": "Fannie Mae and Freddie Mac going private",
+          "text": "They buy mortgages from banks so banks get paid up front. The government has backed them since the 2008 bailout. If they go private, he says they may reject riskier loans, so banks could lend less or charge higher mortgage rates. He calls it murmurs that it could happen in 2027, not a done deal."
+        }
+      ],
+      "todo": [
+        "Keep emergency and waiting cash somewhere that earns interest; compare a treasury ETF's after-tax yield with a savings account",
+        "Expect higher mortgage and loan rates in 2027 and run any property deal's numbers at today's rates before buying",
+        "Lean toward profitable, cash-flowing companies over unprofitable growth plays while rates are rising",
+        "Watch for the March 2027 401(k) ruling and see what new options your plan actually adds",
+        "Ask your CPA how the 2027 brackets and bigger standard deduction change your planning"
+      ],
+      "stamps": [
+        {
+          "seconds": 123,
+          "label": "China's rare earth ban"
+        },
+        {
+          "seconds": 347,
+          "label": "Why the Fed is raising rates in 2027"
+        },
+        {
+          "seconds": 649,
+          "label": "How higher rates hit valuations and cash flow"
+        },
+        {
+          "seconds": 817,
+          "label": "Value vs. growth when rates are high"
+        },
+        {
+          "seconds": 1055,
+          "label": "2027 401(k) changes"
+        },
+        {
+          "seconds": 1168,
+          "label": "New 2027 tax brackets"
+        },
+        {
+          "seconds": 1286,
+          "label": "GENIUS Act and stablecoin lending"
+        },
+        {
+          "seconds": 1571,
+          "label": "Fannie Mae and Freddie Mac going private"
+        },
+        {
+          "seconds": 1763,
+          "label": "Summary"
+        }
+      ],
+      "links": [],
+      "watch": "Gusto sponsors the video (9:12–10:49), and he plugs his own free investor presentation and Briefs newsletter. The rate-hike, tax-bracket, GENIUS Act and Fannie/Freddie claims are his, and the brackets are his rounded numbers. He says the 401(k) rule and Fannie/Freddie privatization aren't final. Fund names (REMX, SGOV, the Schwab ETF) are examples he names, not advice."
+    },
+    {
       "id": "fb-1452983233077212",
       "youtubeId": null,
       "category": "Crypto",
