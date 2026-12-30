@@ -34,6 +34,106 @@
   },
   "videos": [
     {
+      "id": "7qgW9BN405U",
+      "youtubeId": "7qgW9BN405U",
+      "category": "Investing",
+      "title": "The Fed is about to do the Unthinkable.",
+      "channel": "Meet Kevin",
+      "date": "2026-12-29",
+      "dateLabel": "Dec 29, 2026",
+      "length": "16:18",
+      "url": "https://youtu.be/7qgW9BN405U",
+      "gist": "Kevin thinks the Fed is talking tough on purpose: Waller says signaling hikes gets markets to price them in, so the Fed might skip a January hike if early-January jobs data comes in weak. His guess for 2027 is skip, hike, skip, hike. He says a pause would send stocks up.",
+      "points": [
+        {
+          "title": "Talking tough is the plan",
+          "text": "He quotes Waller: if the Fed signals it's leaning toward hikes, markets price that in right away, without the Fed having to commit. Kevin reads that as hike 25 in December, sound hawkish, then skip January if jobs or inflation cool. Fed minutes come out December 30."
+        },
+        {
+          "title": "What markets expect",
+          "text": "He says futures put about an 85% chance on a January hike (prediction markets about 87%). By September 2027 he cites roughly 86.6% odds of two hikes, 50.1% of three and 14.2% of four. He bet $150 on 'no January hike' on Kalshi, which sponsors the channel and funds his bets."
+        },
+        {
+          "title": "The jobs data to watch",
+          "text": "ADP comes out January 6 with an estimate of about 38,000. He says recent weekly ADP numbers (2,750 and 4,750) are running well below the roughly 10,000 a week that would take. The BLS jobs report is January 8, expected around 75,000 after the last one at about 6,000. Weak numbers on both could flip the January odds before the January 27 meeting."
+        },
+        {
+          "title": "Inflation still argues for hikes",
+          "text": "He shows a PCE chart where 56% of price categories are rising faster than 3%, which supports more hikes. Nick T (Wall Street Journal) writes that inflation is persistent and companies like Coca-Cola and Netflix keep raising prices without losing customers."
+        },
+        {
+          "title": "His 2027 roadmap",
+          "text": "If labor data is weak: skip January, hike March, skip April, hike June, skip July, and a coin flip in September. If the labor market falls off a cliff, he expects cuts instead."
+        },
+        {
+          "title": "The 10-2 spread isn't a recession signal",
+          "text": "He says falling inflation breakevens and a shrinking 10-2 treasury spread show the Fed's hawkish talk is working, not that a recession is coming. Williams expects more tightening because of the AI boom; Bowman wants to see how the September and December hikes land first."
+        },
+        {
+          "title": "Netflix pricing power",
+          "text": "He says Netflix is raising prices while still growing users and revenue faster than costs. He sees it as a beaten-down stock with pricing power, and says that's also the kind of thing that pushes the Fed to keep hiking."
+        },
+        {
+          "title": "Who wins from AI",
+          "text": "His long-held view: companies benefit most from AI because they can hire less and do more, especially ones with distribution like Meta or Netflix. He predicts the QQQ goes from about 675 to 800 by May 2027, sooner if the Fed pauses."
+        }
+      ],
+      "todo": [
+        "Watch the ADP report on January 6 and the jobs report on January 8; weak numbers raise the odds of no January hike",
+        "Check the Fed minutes on December 30 and the January 27 Fed decision before making rate-sensitive moves",
+        "Plan for two to three more rate hikes in 2027 when budgeting loans or financing",
+        "Treat his QQQ 800 target and Kalshi bet as his opinion, not a plan to copy"
+      ],
+      "stamps": [
+        {
+          "seconds": 0,
+          "label": "Fed minutes tomorrow: is the Fed manipulating us?"
+        },
+        {
+          "seconds": 32,
+          "label": "Waller: signal hikes and markets price it in"
+        },
+        {
+          "seconds": 86,
+          "label": "The January hike odds (Kalshi, paid sponsor)"
+        },
+        {
+          "seconds": 203,
+          "label": "The catalysts: ADP and the jobs report"
+        },
+        {
+          "seconds": 328,
+          "label": "Inflation: the PCE chart"
+        },
+        {
+          "seconds": 366,
+          "label": "My roadmap: hike, skip, hike"
+        },
+        {
+          "seconds": 421,
+          "label": "Breakevens, the 10-2 spread, Williams and Bowman"
+        },
+        {
+          "seconds": 616,
+          "label": "Nick T: inflation is persistent"
+        },
+        {
+          "seconds": 749,
+          "label": "Netflix: pricing power"
+        },
+        {
+          "seconds": 797,
+          "label": "What could change it: the labor market"
+        },
+        {
+          "seconds": 898,
+          "label": "Who benefits from AI"
+        }
+      ],
+      "links": [],
+      "watch": "Kalshi sponsors the video and gives him money to bet with; he also pushes his paid Reinvest One course (Jan 4 'lifetime access' deadline) and the Reinvest offering. The hike odds, ADP numbers, Fed roadmap and QQQ 800 target are his claims and predictions, not verified. Not financial advice."
+    },
+    {
       "id": "feVE15lwD4g",
       "youtubeId": "feVE15lwD4g",
       "category": "Investing",
