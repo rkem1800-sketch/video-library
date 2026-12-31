@@ -95,6 +95,14 @@ h1.display { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem,
 .card:active { transform: scale(0.98); }
 .card-visual { height: 92px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
 .card-visual svg { height: 80px; width: 80px; }
+.card-visual.has-shots { height: auto; margin-bottom: 8px; }
+.card-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; }
+.card-shots img { display: block; width: 100%; height: 105px; object-fit: cover; border-radius: 10px; }
+.shot-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shot-gallery figure { margin: 0; }
+.shot-gallery a { display: block; }
+.shot-gallery img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--cl, var(--line)); }
+.shot-gallery figcaption { font-size: .85rem; line-height: 1.3; color: var(--muted); margin-top: 5px; }
 .card-meta { position: relative; z-index: 1; margin-top: auto; }
 .card h2 { font-family: var(--serif); font-weight: 600; font-size: 1.08rem; letter-spacing: -0.015em; margin: 6px 0 6px; line-height: 1.18;
   display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
@@ -422,9 +430,11 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
       rows.forEach(function (v) {
         const b = document.createElement("button");
         b.type = "button"; b.className = "card"; b.setAttribute("style", catVars(v.category));
-        b.innerHTML = "<div class='card-visual'>" + icon(v.category) + "</div><div class='card-meta'>" +
+        b.innerHTML = (v.images && v.images.length
+          ? "<div class='card-visual has-shots'><div class='card-shots'>" + v.images.slice(0, 4).map(function (im) { return "<img loading='lazy' src='" + esc(im.src) + "' alt=''>"; }).join("") + "</div></div>"
+          : "<div class='card-visual'>" + icon(v.category) + "</div>") + "<div class='card-meta'>" +
           "<h2>" + esc(v.title) + "</h2><p class='chan'>" + esc(v.channel) + "<br>" + metaLine(v).replace(/<span class='sep'>·<\/span>/g, " · ") + "</p>" +
-          "<div class='card-tags'><span class='tag'>" + esc(v.category) + "</span>" + (v.youtubeId || /facebook\.com/i.test(v.url || "") ? "" : "<span class='tag'>Collection</span>") + "</div></div>";
+          "<div class='card-tags'><span class='tag'>" + esc(v.category) + "</span>" + (v.youtubeId || /facebook\.com/i.test(v.url || "") ? "" : "<span class='tag'>" + (!v.youtubeId && !v.url ? "Uploaded" : "Collection") + "</span>") + "</div></div>";
         b.addEventListener("click", function () { openVideo(v); });
         body.appendChild(b);
       });
@@ -451,7 +461,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
     }
 
     function videoSheet(v) {
-      const watchBtn = v.youtubeId
+      const watchBtn = !v.youtubeId && !v.url ? "" : v.youtubeId
         ? "<a class='cta' href='" + esc(v.url) + "' target='_blank' rel='noopener'>" + PLAY + "Watch on YouTube</a>"
         : /facebook\.com/i.test(v.url || "")
         ? "<a class='cta' href='" + esc(v.url) + "' target='_blank' rel='noopener'>" + PLAY + "Watch on Facebook</a>"
@@ -462,6 +472,9 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
         (metaLine(v) ? "<p class='meta-line' style='margin-top:2px;color:var(--muted)'>" + metaLine(v) + "</p>" : "") +
         "<div class='tags-row'><span class='tag'>" + esc(v.category) + "</span></div>" + watchBtn +
         "<div class='gist'><div class='lbl'>The gist</div><p>" + esc(v.gist) + "</p></div>" +
+        (v.images && v.images.length ? "<h3 class='sec-h'>Screenshots</h3><div class='shot-gallery'>" + v.images.map(function (im) {
+          return "<figure><a href='" + esc(im.src) + "' target='_blank' rel='noopener'><img loading='lazy' src='" + esc(im.src) + "' alt='" + esc(im.caption) + "'></a><figcaption>" + esc(im.caption) + "</figcaption></figure>";
+        }).join("") + "</div>" : "") +
         "<h3 class='sec-h'>Key points</h3><div class='points'>" + v.points.map(function (p) {
           return "<div class='point'><h3>" + esc(p.title) + "</h3><p>" + esc(p.text) + "</p></div>";
         }).join("") + "</div>";

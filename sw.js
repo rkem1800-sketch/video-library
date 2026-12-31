@@ -1,4 +1,4 @@
-const CACHE = "video-library-v18";
+const CACHE = "video-library-v19";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,11 @@ const ASSETS = [
   "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./favicon.png"
+  "./favicon.png",
+  "./images/mr-poppy-tuneup/01-0m03s.jpg",
+  "./images/mr-poppy-tuneup/05-0m13s.jpg",
+  "./images/mr-poppy-tuneup/06-0m16s.jpg",
+  "./images/mr-poppy-tuneup/07-0m19s.jpg"
 ];
 
 self.addEventListener("install", (event) => {

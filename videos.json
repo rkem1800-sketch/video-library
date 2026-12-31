@@ -34,6 +34,63 @@
   },
   "videos": [
     {
+      "id": "upload-mr-poppy-tuneup-fb2267a8",
+      "youtubeId": null,
+      "category": "Business",
+      "title": "Mr. Poppy $49 Furnace Safety Tune-Up Ad",
+      "channel": "Mr. Poppy Heating Air Electric (uploaded video)",
+      "date": "2026-12-31",
+      "dateLabel": "Dec 31, 2026",
+      "length": "0:26",
+      "url": null,
+      "gist": "A 26-second HVAC ad opens with a cheap $49 furnace tune-up versus a $3,000 midwinter emergency. The tech shows hidden problems, ties them to family safety, and ends with one clear call to action.",
+      "points": [
+        {
+          "title": "Lead with the price contrast",
+          "text": "In the first five seconds: a $49 furnace safety tune-up can stop a $3,000 emergency in the middle of December. Big on-screen numbers and the city, Walnut Creek, CA."
+        },
+        {
+          "title": "Show the problem, don't just name it",
+          "text": "The tech opens the furnace and shows a dusty, deteriorating duct up close. He mentions dirty filters, old rusted ductwork, bad air quality, carbon monoxide and gas leaks."
+        },
+        {
+          "title": "Make it about the family",
+          "text": "\"These are all the things that you don't see, but your family breathes.\" Animated graphics and bold captions make it easy to follow with the sound off."
+        },
+        {
+          "title": "End with one simple next step",
+          "text": "Standing by branded orange vans, he asks viewers to click the link below and says Mr. Poppy will be in touch. The last shot is the company logo."
+        }
+      ],
+      "todo": [
+        "Pick one Penguin Air seasonal offer and price it clearly",
+        "Film a 20–30 second ad: price hook, real inspection photos or video, family-safety reason, one call to action",
+        "Add big captions, the Charlotte or Waxhaw area, and the Penguin Air logo",
+        "Get the homeowner's permission and keep customer names and addresses out of the footage"
+      ],
+      "stamps": [],
+      "links": [],
+      "watch": "This is another HVAC company's advertisement; the $49 price is theirs, not a Penguin Air offer. Saying the tech \"always\" finds something can sound like an upsell, so only show problems your techs actually find. The date here is the day RK uploaded it.",
+      "images": [
+        {
+          "src": "images/mr-poppy-tuneup/01-0m03s.jpg",
+          "caption": "$49 tune-up compared with a $3,000 emergency repair"
+        },
+        {
+          "src": "images/mr-poppy-tuneup/05-0m13s.jpg",
+          "caption": "Close-up of old, dirty ductwork"
+        },
+        {
+          "src": "images/mr-poppy-tuneup/06-0m16s.jpg",
+          "caption": "Carbon monoxide and gas leak warning"
+        },
+        {
+          "src": "images/mr-poppy-tuneup/07-0m19s.jpg",
+          "caption": "Problems you don't see but your family breathes"
+        }
+      ]
+    },
+    {
       "id": "7qgW9BN405U",
       "youtubeId": "7qgW9BN405U",
       "category": "Investing",

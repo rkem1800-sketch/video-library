@@ -93,5 +93,6 @@ Field notes:
 - `id` must be unique and must not change, because ticks and deletions are keyed to it.
 - `youtubeId` builds the timestamp links (`https://youtu.be/<id>?t=<seconds>`). For a channel or collection entry, set it to `null` and leave `stamps` empty.
 - `date` (`YYYY-MM-DD`, or `null`) sets the order, newest first. Entries with `null` go last.
-- `links`, `list` and `watch` are optional.
+- `links`, `list`, `watch` and `images` are optional. `images` is a list of `{ src, caption }` for compressed screenshots stored in `images/`.
+- For an uploaded video with no source link, set both `url` and `youtubeId` to `null`. The app won't show a Watch button.
 - After editing, bump `CACHE` in `sw.js` so installed copies refresh quickly. They fetch network-first anyway.
