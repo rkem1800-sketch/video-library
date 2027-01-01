@@ -95,4 +95,5 @@ Field notes:
 - `date` (`YYYY-MM-DD`, or `null`) sets the order, newest first. Entries with `null` go last.
 - `links`, `list`, `watch` and `images` are optional. `images` is a list of `{ src, caption }` for compressed screenshots stored in `images/`.
 - For an uploaded video with no source link, set both `url` and `youtubeId` to `null`. The app won't show a Watch button.
+- `remake` (optional): a Penguin Air & Plumbing version of the video. Fields: `title`, `format` (optional), `hook`, `scenes` (list of `{ time, label, line, prompt }`), `ending` (`{ time, label, line, cta, prompt, onScreen }`), and `whatChanged`. The ending is displayed as the final scene. If there's no `remake`, the app tells RK to ask Summer in chat.
 - After editing, bump `CACHE` in `sw.js` so installed copies refresh quickly. They fetch network-first anyway.

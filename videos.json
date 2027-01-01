@@ -88,7 +88,53 @@
           "src": "images/mr-poppy-tuneup/07-0m19s.jpg",
           "caption": "Problems you don't see but your family breathes"
         }
-      ]
+      ],
+      "remake": {
+        "title": "Penguin Air & Plumbing $49 Furnace Safety Tune-Up Special",
+        "format": "Vertical 9:16 · about 30 seconds · HeyGen avatar: R Kemling",
+        "hook": "Hi, neighbors! Our furnace safety tune-up special is on now for $49.",
+        "scenes": [
+          {
+            "time": "0–5s",
+            "label": "Kneeling by the furnace",
+            "line": "Hi, neighbors! Our furnace safety tune-up special is on now for $49.",
+            "prompt": "Vertical 9:16. The HeyGen avatar 'R Kemling', wearing a navy polo with the white Penguin Air & Plumbing logo on the left chest, kneels beside a residential gas furnace that is switched off, looks straight into the camera and smiles warmly. Bright, clean utility room in navy and white tones. Add a navy-and-white caption: \"$49 Furnace Safety Tune-Up Special\"."
+          },
+          {
+            "time": "5–10s",
+            "label": "Pulling a dirty filter",
+            "line": "Take a peek at this filter. It's packed with household dust.",
+            "prompt": "Vertical 9:16. Medium shot of the HeyGen avatar 'R Kemling', wearing a navy polo with the white Penguin Air & Plumbing logo on the left chest, slowly sliding a gray, dust-covered furnace filter out of a switched-off furnace and holding it toward the lens. Use a new, original shot."
+          },
+          {
+            "time": "10–14s",
+            "label": "Ductwork B-roll",
+            "line": "Indoor air travels through your ducts to every room.",
+            "prompt": "Vertical 9:16. B-roll only, no avatar and no people. Slow camera move along insulated HVAC ductwork in a home attic, lit by a cool white flashlight, then a cut to a ceiling vent. Use the R Kemling avatar's voice as voiceover."
+          },
+          {
+            "time": "14–18s",
+            "label": "CO and gas-leak risk",
+            "line": "There's more to watch for, too, including carbon monoxide and leaking gas.",
+            "prompt": "Vertical 9:16. The HeyGen avatar 'R Kemling', wearing a navy polo with the white Penguin Air & Plumbing logo on the left chest, stands safely beside a gas furnace holding a handheld combustible gas detector near the furnace area. Calm, serious expression. Add a simple navy-and-white caption: \"CO and gas leak risks\"."
+          },
+          {
+            "time": "18–23s",
+            "label": "Close-up on your household",
+            "line": "Whatever gets into that air is what the people you love breathe in.",
+            "prompt": "Vertical 9:16. Close-up of the HeyGen avatar 'R Kemling', wearing a navy polo with the white Penguin Air & Plumbing logo on the left chest, speaking sincerely to the camera. Keep the left chest in frame so the white logo is visible. Softly blurred living room behind him, no other people."
+          }
+        ],
+        "ending": {
+          "time": "23–30s",
+          "label": "Van CTA and end card",
+          "line": "Penguin Air serves Indian Trail, Monroe, Waxhaw and Charlotte.",
+          "cta": "Tap the link below to book.",
+          "prompt": "Vertical 9:16. Start with the HeyGen avatar 'R Kemling', wearing a navy polo with the white Penguin Air & Plumbing logo on the left chest, standing beside a Penguin Air & Plumbing service van in a suburban driveway, pointing down toward the bottom of the screen. After he finishes speaking, cut to a navy end card with the white Penguin Air & Plumbing logo and the text \"$49 Furnace Safety Tune-Up\" and \"Tap the link below\". Keep his R Kemling voice throughout.",
+          "onScreen": "End card: navy background, white Penguin Air & Plumbing logo, \"$49 Furnace Safety Tune-Up\", \"Indian Trail · Monroe · Waxhaw · Charlotte\", and \"Tap the link below\"."
+        },
+        "whatChanged": "Same premise — a $49 furnace safety tune-up — but a new opening hook, all-new spoken lines, and new scenes with RK in navy and white Penguin Air & Plumbing branding. It names our local service area and leaves out the other company's brand, footage, wording, and $3,000 repair claim."
+      }
     },
     {
       "id": "7qgW9BN405U",

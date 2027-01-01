@@ -110,6 +110,34 @@ h1.display { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem,
 .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .empty { text-align: center; color: var(--muted); padding: 48px 12px; grid-column: 1 / -1; font-size: 1.05rem; }
 
+/* Remake for Penguin */
+.remake-open {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px;
+  margin-top: 14px; padding: 14px 16px; border: 0; border-radius: 16px;
+  background: linear-gradient(120deg, #6ef3ff 0%, #8fa8ff 52%, #d9a0ff 100%);
+  color: #0b1024; font-size: 1.15rem; font-weight: 700; box-shadow: 0 0 26px rgba(110,190,255,.35);
+}
+.remake-open:active, .rm-copy:active { transform: scale(.98); }
+.remake-view [hidden], .remake-summary[hidden] { display: none !important; }
+.rm-back { min-height: 44px; margin: 4px 54px 14px 0; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(110,243,255,.45); background: var(--elev-2); color: #bff7ff; font-size: 1rem; font-weight: 600; }
+.rm-kicker { color: #6ef3ff; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 6px; }
+.rm-card { --rm: #6ef3ff; margin-top: 14px; padding: 16px; border-radius: 18px; background: linear-gradient(155deg, color-mix(in srgb, var(--rm) 14%, #141724), #12141f 85%); border: 1px solid color-mix(in srgb, var(--rm) 40%, transparent); border-left: 4px solid var(--rm); overflow-wrap: anywhere; }
+.rm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 8px; }
+.rm-card h3 { margin: 0; font-size: 1.18rem; line-height: 1.25; color: var(--rm); }
+.rm-time { flex: 0 0 auto; color: var(--soft); font-size: .85rem; }
+.rm-label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin: 12px 0 4px; }
+.rm-card p { margin: 0; font-size: 1.05rem; line-height: 1.45; white-space: pre-wrap; }
+.rm-card .rm-line { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.rm-card .rm-prompt { color: var(--soft); font-size: .98rem; }
+.rm-copies { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rm-copy { min-height: 44px; padding: 9px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--rm, #6ef3ff) 55%, transparent); background: rgba(255,255,255,.07); color: var(--ink); font-size: .95rem; font-weight: 700; }
+.rm-copy.done { background: #5fd39a; border-color: #5fd39a; color: #07180f; }
+.rm-copy.primary { width: 100%; background: linear-gradient(120deg, #6ef3ff, #8fa8ff); color: #0b1024; border-color: transparent; min-height: 52px; font-size: 1.05rem; }
+.rm-copy.primary.done { background: #5fd39a; }
+.rm-manual { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; font-size: .95rem; color: var(--ink); }
+.rm-manual textarea { width: 100%; min-height: 130px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: #07080f; color: var(--ink); font-size: 16px; }
+.rm-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
 /* Tab bar */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-around;
@@ -396,17 +424,25 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
       ).join(" ").toLowerCase();
     }
 
+    function hasRemake(v) { return !!(v.remake && typeof v.remake === "object" && !Array.isArray(v.remake)); }
+    function matchesFilter(v, c) {
+      if (c === "All") return true;
+      if (c === "Has remake") return hasRemake(v);
+      return v.category === c;
+    }
+
     function renderChips() {
       const el = document.getElementById("cat-chips");
       const L = live();
       el.innerHTML = "";
-      ["All"].concat(CATS).forEach(function (c) {
-        const n = c === "All" ? L.length : L.filter(function (v) { return v.category === c; }).length;
+      ["All", "Has remake"].concat(CATS).forEach(function (c) {
+        const n = c === "All" ? L.length : L.filter(function (v) { return matchesFilter(v, c); }).length;
         if (c !== "All" && !n) return;
         const b = document.createElement("button");
         b.type = "button"; b.className = "chip";
         b.setAttribute("aria-pressed", catFilter === c ? "true" : "false");
-        if (c !== "All") b.setAttribute("style", catVars(c));
+        if (c === "Has remake") b.setAttribute("style", "--c:#6ef3ff;--cg:rgba(110,243,255,.3);");
+        else if (c !== "All") b.setAttribute("style", catVars(c));
         b.innerHTML = (c !== "All" ? "<span class='dot'></span>" : "") + esc(c);
         b.addEventListener("click", function () { catFilter = c; renderChips(); renderLibrary(); });
         el.appendChild(b);
@@ -421,7 +457,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
       const q = document.getElementById("search").value.trim().toLowerCase();
       const L = live();
       const rows = sorted(L.filter(function (v) {
-        return (catFilter === "All" || v.category === catFilter) && (!q || hay(v).indexOf(q) !== -1);
+        return matchesFilter(v, catFilter) && (!q || hay(v).indexOf(q) !== -1);
       }));
       document.getElementById("count").textContent = rows.length + " of " + L.length + " video" + (L.length === 1 ? "" : "s");
       const body = document.getElementById("library-body");
@@ -434,7 +470,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
           ? "<div class='card-visual has-shots'><div class='card-shots'>" + v.images.slice(0, 4).map(function (im) { return "<img loading='lazy' src='" + esc(im.src) + "' alt=''>"; }).join("") + "</div></div>"
           : "<div class='card-visual'>" + icon(v.category) + "</div>") + "<div class='card-meta'>" +
           "<h2>" + esc(v.title) + "</h2><p class='chan'>" + esc(v.channel) + "<br>" + metaLine(v).replace(/<span class='sep'>·<\/span>/g, " · ") + "</p>" +
-          "<div class='card-tags'><span class='tag'>" + esc(v.category) + "</span>" + (v.youtubeId || /facebook\.com/i.test(v.url || "") ? "" : "<span class='tag'>" + (!v.youtubeId && !v.url ? "Uploaded" : "Collection") + "</span>") + "</div></div>";
+          "<div class='card-tags'><span class='tag'>" + esc(v.category) + "</span>" + (v.youtubeId || /facebook\.com/i.test(v.url || "") ? "" : "<span class='tag'>" + (!v.youtubeId && !v.url ? "Uploaded" : "Collection") + "</span>") + (hasRemake(v) ? "<span class='tag' style='--c:#6ef3ff;--cb:rgba(110,243,255,.12);--cl:rgba(110,243,255,.3)'>Penguin remake</span>" : "") + "</div></div>";
         b.addEventListener("click", function () { openVideo(v); });
         body.appendChild(b);
       });
@@ -470,7 +506,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
         "<h2 class='title'>" + esc(v.title) + "</h2>" +
         "<p class='meta-line'>" + esc(v.channel) + "</p>" +
         (metaLine(v) ? "<p class='meta-line' style='margin-top:2px;color:var(--muted)'>" + metaLine(v) + "</p>" : "") +
-        "<div class='tags-row'><span class='tag'>" + esc(v.category) + "</span></div>" + watchBtn +
+        "<div class='tags-row'><span class='tag'>" + esc(v.category) + "</span></div>" + watchBtn + "<button type='button' class='remake-open' id='remake-open'>🐧 Remake for Penguin</button>" +
         "<div class='gist'><div class='lbl'>The gist</div><p>" + esc(v.gist) + "</p></div>" +
         (v.images && v.images.length ? "<h3 class='sec-h'>Screenshots</h3><div class='shot-gallery'>" + v.images.map(function (im) {
           return "<figure><a href='" + esc(im.src) + "' target='_blank' rel='noopener'><img loading='lazy' src='" + esc(im.src) + "' alt='" + esc(im.caption) + "'></a><figcaption>" + esc(im.caption) + "</figcaption></figure>";
@@ -500,6 +536,142 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
       return h;
     }
 
+    function remakeSheet(r, copies) {
+      function copyBtn(text, label, primary) {
+        copies.push(String(text || ""));
+        return "<button type='button' class='rm-copy" + (primary ? " primary" : "") + "' data-copy='" + (copies.length - 1) + "'>" + esc(label) + "</button>";
+      }
+      function spoken(s) { return [s.line, s.cta].filter(Boolean).join(" "); }
+      const colors = ["#6ef3ff", "#c58bff", "#5fd39a", "#f2a83b", "#ff8fb3", "#7fa8ff"];
+      let h = "<h2 class='title' id='rm-title' tabindex='-1'>" + esc(r.title || "Penguin remake") + "</h2>";
+      if (!r.title && !r.scenes) return h;
+      if (r.format) h += "<p class='meta-line'>" + esc(r.format) + "</p>";
+      const scenes = Array.isArray(r.scenes) ? r.scenes : [];
+      const end = r.ending || null;
+      const full = scenes.concat(end ? [end] : []).map(spoken).filter(Boolean).join("\n\n");
+
+      if (full) h += "<div class='rm-copies' style='margin-top:18px'>" + copyBtn(full, "Copy full script", true) + "</div>";
+      if (r.hook) h += "<section class='rm-card' style='--rm:#f3d48a'><h3>Hook</h3><p class='rm-line' style='margin-top:8px'>" + esc(r.hook) + "</p><div class='rm-copies'>" + copyBtn(r.hook, "Copy hook") + "</div></section>";
+
+      function sceneHtml(s, i, isEnd) {
+        const color = isEnd ? "#6ef3ff" : colors[i % colors.length];
+        const heading = (isEnd ? "Scene " + (i + 1) + " · Ending & CTA" : "Scene " + (i + 1) + (s.label ? " · " + s.label : ""));
+        let out = "<section class='rm-card' style='--rm:" + color + "'><div class='rm-head'><h3>" + esc(heading) + "</h3>" +
+          (s.time ? "<span class='rm-time'>" + esc(s.time) + "</span>" : "") + "</div>";
+        if (isEnd && s.label) out += "<p class='rm-prompt'>" + esc(s.label) + "</p>";
+        if (s.line) out += "<span class='rm-label'>Say</span><p class='rm-line'>" + esc(s.line) + "</p>";
+        if (s.cta) out += "<span class='rm-label'>Call to action</span><p class='rm-line'>" + esc(s.cta) + "</p>";
+        if (s.onScreen) out += "<span class='rm-label'>On screen</span><p class='rm-prompt'>" + esc(s.onScreen) + "</p>";
+        if (s.prompt) out += "<span class='rm-label'>HeyGen visual prompt</span><p class='rm-prompt'>" + esc(s.prompt) + "</p>";
+        out += "<div class='rm-copies'>";
+        if (spoken(s)) out += copyBtn(spoken(s), "Copy line");
+        if (s.prompt) out += copyBtn(s.prompt, "Copy prompt");
+        return out + "</div></section>";
+      }
+      if (scenes.length) h += "<h3 class='sec-h'>Full script</h3>" + scenes.map(function (s, i) { return sceneHtml(s, i, false); }).join("");
+      if (end) h += sceneHtml(typeof end === "string" ? { line: end } : end, scenes.length, true);
+      if (r.whatChanged) h += "<section class='rm-card' style='--rm:#5fd39a'><h3>What we changed so it's original</h3><p style='margin-top:8px'>" + esc(r.whatChanged) + "</p></section>";
+      if (full) h += "<div class='rm-copies' style='margin-top:18px'>" + copyBtn(full, "Copy full script", true) + "</div>";
+      return h;
+    }
+
+    function remakeFallbackCopy(text, host) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;";
+      host.appendChild(ta);
+      let ok = false;
+      try {
+        ta.focus({ preventScroll: true });
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand("copy");
+      } catch (err) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+
+    async function remakeCopyText(text, host) {
+      try {
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (err) { /* Try the fallback below. */ }
+      return remakeFallbackCopy(text, host);
+    }
+
+    function bindRemake(v, body) {
+      const summary = document.createElement("div");
+      summary.className = "remake-summary";
+      while (body.firstChild) summary.appendChild(body.firstChild);
+      body.appendChild(summary);
+
+      const view = document.createElement("div");
+      view.className = "remake-view";
+      view.hidden = true;
+      body.appendChild(view);
+
+      const copies = [];
+      view.innerHTML = "<button type='button' class='rm-back' id='rm-back'>← Back to summary</button>" +
+        "<p class='rm-kicker'>🐧 Remake for Penguin</p>" +
+        (hasRemake(v) ? remakeSheet(v.remake, copies) :
+          "<h2 class='title' id='rm-title' tabindex='-1'>" + esc(v.title) + "</h2><div class='rm-card'><p>" +
+          esc("No remake yet — tell Summer 'remake this video' in chat.") + "</p></div>") +
+        "<div class='rm-status' role='status' aria-live='polite'></div>";
+      const status = view.querySelector(".rm-status");
+      const open = summary.querySelector("#remake-open");
+      const title = view.querySelector("#rm-title");
+      let summaryScroll = 0;
+
+      open.addEventListener("click", function () {
+        summaryScroll = body.scrollTop;
+        summary.hidden = true;
+        view.hidden = false;
+        body.scrollTop = 0;
+        title.style.outline = "none";
+        title.focus({ preventScroll: true });
+      });
+      view.querySelector("#rm-back").addEventListener("click", function () {
+        view.hidden = true;
+        summary.hidden = false;
+        body.scrollTop = summaryScroll;
+        open.focus({ preventScroll: true });
+      });
+
+      view.querySelectorAll("[data-copy]").forEach(function (btn) {
+        const original = btn.textContent;
+        let timer = null;
+        btn.addEventListener("click", async function () {
+          const text = copies[Number(btn.getAttribute("data-copy"))];
+          const ok = await remakeCopyText(text, view);
+          const group = btn.parentNode;
+          const old = group.querySelector(".rm-manual");
+          if (old) old.remove();
+          clearTimeout(timer);
+          btn.textContent = ok ? "Copied ✓" : "Copy failed";
+          btn.classList.toggle("done", ok);
+          status.textContent = ok ? "Copied to clipboard" : "Couldn't copy automatically";
+          if (ok) {
+            btn.focus({ preventScroll: true });
+          } else {
+            const label = document.createElement("label");
+            label.className = "rm-manual";
+            label.appendChild(document.createTextNode("Press and hold to select and copy this text:"));
+            const ta = document.createElement("textarea");
+            ta.readOnly = true;
+            ta.value = text;
+            label.appendChild(ta);
+            group.appendChild(label);
+            ta.focus();
+            ta.select();
+          }
+          timer = setTimeout(function () { btn.textContent = original; btn.classList.remove("done"); }, 1800);
+        });
+      });
+    }
+
     function openVideo(v) {
       current = v; sheetMode = "video";
       const body = document.getElementById("sheet-body");
@@ -514,6 +686,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid 
         persist();
         closeSheet(); refreshAll();
       });
+      bindRemake(v, body);
       showSheet();
     }
 
